@@ -2,7 +2,6 @@
 date = '2025-05-23T09:22:36-03:00'
 draft = false
 title = 'Hogares con NBI 2 y NBI 3'
-type = 'mapadescarga'
 [[resources]]
     name = 'pdf'
     src = 'NBI_2_3.pdf'

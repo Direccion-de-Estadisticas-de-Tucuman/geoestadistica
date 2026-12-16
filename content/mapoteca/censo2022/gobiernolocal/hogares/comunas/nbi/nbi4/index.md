@@ -3,7 +3,6 @@ date = '2025-03-19T09:58:06-03:00'
 draft = false
 title = 'NBI 4 Escolaridad'
 tags = ["nbi","censo2022"]
-type = 'mapadescarga'
 [[resources]]
     name = 'pdf'
     src = 'ComunasRuralesNBI4.pdf'

@@ -2,7 +2,6 @@
 date = '2025-05-21T12:40:44-03:00'
 draft = false
 title = 'Hogares con solo NBI 4'
-type = 'mapadescarga'
 [[resources]]
     name = 'pdf'
     src = 'SOLONBI4.pdf'

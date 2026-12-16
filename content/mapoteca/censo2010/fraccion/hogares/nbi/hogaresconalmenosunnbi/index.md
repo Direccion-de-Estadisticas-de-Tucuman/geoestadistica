@@ -2,7 +2,6 @@
 date = '2025-05-21T12:23:14-03:00'
 draft = false
 title = 'Hogares con al menos un NBI'
-type = 'mapadescarga'
 [[resources]]
     name = 'pdf'
     src = 'AlMenosUnNBI.pdf'
