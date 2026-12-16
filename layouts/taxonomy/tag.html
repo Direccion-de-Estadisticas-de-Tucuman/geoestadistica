@@ -1,39 +1,54 @@
 {{ partial "header.html" . }}
 
 <main>
-  {{ partial "mapotecanav.html" .}}
+  {{ partial "mapotecanav.html" . }}
   <section class="mapoteca-main">
-    <section class="section">
-      <div class="wrapper">
-        <h1>Tags</h1>
-        <h2>{{ .Title }}</h2>
-      </div>
-      {{ if .Data.Term }}
-      <article class="section">
-        <div class="wrapper">
-          {{ range.Data.Pages }}
-          <div class="mapa-en-lista">
-            <h3>
-              <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-            </h3>
-            {{ range .Resources.ByType "image" }} {{ with .Resize "150x webp q75" }}
-            <img
-              src="{{ .RelPermalink }}"
-              width="{{ .Width }}"
-              height="{{ .Height }}"
-              alt=""
-            />
-            {{ end }} {{ end }} <time datetime="{{ .Date.Format
-            "2006-01-02T15:04:05Z07:00" }}"> {{ dateFormat "January 2, 2006"
-            .Date }}
-          </div>
+    <section class="section" data-padding="compact">
+      <div class="wrapper flow">
+        <nav aria-label="breadcrumb" class="breadcrumb">
+          <ol role="list">
+            {{ with .Site.GetPage "section" "mapoteca" }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+            {{ end }}
+            {{ with .Site.GetPage "/tags" }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+            {{ end }}
+            <li class="active"><span aria-current="page">{{ .Title }}</span></li>
+          </ol>
+        </nav>
+
+        <div class="section-header">
+          <h1 class="section-title">{{ .Title }}</h1>
+        </div>
+
+        {{ if .Data.Term }}
+        <div class="equal-columns-3 mapas-grid">
+          {{ range .Data.Pages }}
+          <article class="mapa-card">
+            {{ $itemTitle := .Title }}
+            <div class="mapa-preview">
+              {{ with .Resources.GetMatch "pdf" }}
+              <object class="pdf" data="{{ .RelPermalink }}" type="application/pdf" width="100%" height="100%"></object>
+              {{ else }}
+                {{ range first 1 (.Resources.ByType "image") }}
+                <img src="{{ .RelPermalink }}" alt="{{ $itemTitle }}" loading="lazy" />
+                {{ end }}
+              {{ end }}
+            </div>
+            <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+            <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+              {{ .Date | time.Format ":date_long" }}
+            </time>
+            <a class="card-cta" href="{{ .RelPermalink }}">Ver y descargar <span aria-hidden="true">&rarr;</span></a>
+          </article>
           {{ end }}
         </div>
-      </article>
-      {{ else }}
-      <p>No se pudo encontrar esta etiqueta.</p>
-      {{ end }}
+        {{ else }}
+        <p>No se pudo encontrar esta etiqueta.</p>
+        {{ end }}
+      </div>
     </section>
   </section>
 </main>
+
 {{ partial "footer.html" . }}

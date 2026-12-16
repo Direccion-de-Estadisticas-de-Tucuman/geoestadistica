@@ -1,30 +1,37 @@
-<aside class="mapoteca-nav">
-  <ul role="list">
-    {{ $currentPage := . }}
-    {{ $mapoteca := .Site.GetPage "section" "mapoteca" }}
+<aside class="mapoteca-nav" aria-label="Navegación de Mapoteca">
+  <details class="mapoteca-nav-panel" open>
+    <summary class="mapoteca-nav-title">Categorías</summary>
+    <ul role="list">
+      {{ $currentPage := . }}
+      {{ $mapoteca := .Site.GetPage "section" "mapoteca" }}
 
-    {{ range $mapoteca.Sections }}
-    <li class="{{ if or (eq .RelPermalink $currentPage.RelPermalink) (in $currentPage.RelPermalink .RelPermalink) }}active{{ end }}">
-      {{ if .Sections }}
-        {{ .Title }}
-        <ul role="list" class="{{ if in $currentPage.RelPermalink .RelPermalink }}shown{{ end }}">
-          {{ range .Sections }}
-          <li>
-            {{ .Title }}
-            {{ if .Sections }}
-            <ul role="list" class="{{ if in $currentPage.RelPermalink .RelPermalink }}shown{{ end }}">
-              {{ range .Sections }}
-              <li class="{{ if in $currentPage.RelPermalink .RelPermalink }}selected{{ end }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{ range $mapoteca.Sections }}
+      <li class="{{ if or (eq .RelPermalink $currentPage.RelPermalink) (in $currentPage.RelPermalink .RelPermalink) }}active{{ end }}{{ if and (not .Sections) (eq .RelPermalink $currentPage.RelPermalink) }} selected{{ end }}">
+        {{ if .Sections }}
+          <span class="nav-label">{{ .Title }}</span>
+          <ul role="list" class="{{ if in $currentPage.RelPermalink .RelPermalink }}shown{{ end }}">
+            {{ range .Sections }}
+            <li class="{{ if and (not .Sections) (in $currentPage.RelPermalink .RelPermalink) }}selected{{ end }}">
+              {{ if .Sections }}
+                <span class="nav-label">{{ .Title }}</span>
+                <ul role="list" class="{{ if in $currentPage.RelPermalink .RelPermalink }}shown{{ end }}">
+                  {{ range .Sections }}
+                  <li class="{{ if in $currentPage.RelPermalink .RelPermalink }}selected{{ end }}">
+                    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                  </li>
+                  {{ end }}
+                </ul>
+              {{ else }}
+                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
               {{ end }}
-            </ul>
+            </li>
             {{ end }}
-          </li>
-          {{ end }}
-        </ul>
-      {{ else }}
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </ul>
+        {{ else }}
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ end }}
+      </li>
       {{ end }}
-    </li>
-    {{ end }}
-  </ul>
+    </ul>
+  </details>
 </aside>

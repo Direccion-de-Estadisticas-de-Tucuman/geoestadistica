@@ -1,62 +1,78 @@
 {{ partial "header.html" . }}
 
 <main>
-    {{partial "mapotecanav.html" .}}
-    <section class="mapoteca-main">
-        <section>
-            <div class="wrapper">
-                <nav aria-label="breadcrumb" class="breadcrumb">
-                    <ol>
-                        {{ range .Ancestors.Reverse }}
-                        <li>
-                            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-                        </li>
-                        {{ end }}
-                        <li class="active">
-                            <a aria-current="page" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
-                        </li>
-                    </ol>
-                </nav>
-
-                {{ .Content }}
-
-                <article class="section">
-                    {{ range.Data.Pages }}
-                    <div class="mapa-en-lista">
-                        <h3>
-                            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-                        </h3>
-                        {{ with .Resources.GetMatch "pdf" }}
-                        <embed src="{{ .RelPermalink }}" type="application/pdf" width="220" height="300">
-                        {{end}}
-                        <!-- solo mostrar tiempo si hay un pdf en la carpeta -->
-                        {{if .Resources.GetMatch "pdf"}}
-                        <time datetime="{{ .Date.Format " 2006-01-02T15:04:05Z07:00" }}">
-                            {{ dateFormat "January 2, 2006" .Date }}
-                        </time>
-                        {{end}}
-                        {{ if not (.Resources.GetMatch "pdf") }}
-                        <a href="{{ .RelPermalink }}">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="150" height="70" fill="currentColor"
-                                class="bi bi-folder" viewBox="0 0 16 16">
-                                <path
-                                    d="M.54 3.87.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3h3.982a2 2 0 0 1 1.992 2.181l-.637 7A2 2 0 0 1 13.174 14H2.826a2 2 0 0 1-1.991-1.819l-.637-7a2 2 0 0 1 .342-1.31zM2.19 4a1 1 0 0 0-.996 1.09l.637 7a1 1 0 0 0 .995.91h10.348a1 1 0 0 0 .995-.91l.637-7A1 1 0 0 0 13.81 4zm4.69-1.707A1 1 0 0 0 6.172 2H2.5a1 1 0 0 0-1 .981l.006.139q.323-.119.684-.12h5.396z" />
-                            </svg>
-                        </a>
-                        {{ end }}
-
-                        <!-- {{ range .Resources.ByType "image" }}
-            {{ with .Resize "150x webp q75" }}
-            <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">
+  {{ partial "mapotecanav.html" . }}
+  <section class="mapoteca-main">
+    <section class="section" data-padding="compact">
+      <div class="wrapper flow">
+        <nav aria-label="breadcrumb" class="breadcrumb">
+          <ol role="list">
+            {{ range .Ancestors.Reverse }}
+            <li>
+              <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            </li>
             {{ end }}
-            {{ end }} -->
+            <li class="active">
+              <span aria-current="page">{{ .LinkTitle }}</span>
+            </li>
+          </ol>
+        </nav>
 
-                    </div>
-                    {{ end }}
-                </article>
+        <div class="section-header">
+          <h1 class="section-title">{{ .Title }}</h1>
+        </div>
+
+        {{ with .Content }}
+        <div class="section-intro">{{ . }}</div>
+        {{ end }}
+
+        {{ $carpetas := slice }}
+        {{ $mapas := slice }}
+        {{ range .Data.Pages }}
+          {{ if .Resources.GetMatch "pdf" }}
+            {{ $mapas = $mapas | append . }}
+          {{ else }}
+            {{ $carpetas = $carpetas | append . }}
+          {{ end }}
+        {{ end }}
+
+        {{ if $carpetas }}
+        <div class="carpetas-grid">
+          {{ range $carpetas }}
+          <a class="carpeta-card" href="{{ .RelPermalink }}">
+            <span class="carpeta-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-folder" viewBox="0 0 16 16">
+                <path d="M.54 3.87.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3h3.982a2 2 0 0 1 1.992 2.181l-.637 7A2 2 0 0 1 13.174 14H2.826a2 2 0 0 1-1.991-1.819l-.637-7a2 2 0 0 1 .342-1.31zM2.19 4a1 1 0 0 0-.996 1.09l.637 7a1 1 0 0 0 .995.91h10.348a1 1 0 0 0 .995-.91l.637-7A1 1 0 0 0 13.81 4zm4.69-1.707A1 1 0 0 0 6.172 2H2.5a1 1 0 0 0-1 .981l.006.139q.323-.119.684-.12h5.396z"/>
+              </svg>
+            </span>
+            <span class="carpeta-title">{{ .Title }}</span>
+            <span class="carpeta-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          {{ end }}
+        </div>
+        {{ end }}
+
+        {{ if $mapas }}
+        <div class="equal-columns-3 mapas-grid">
+          {{ range $mapas }}
+          <article class="mapa-card">
+            <div class="mapa-preview">
+              {{ with .Resources.GetMatch "pdf" }}
+              <object class="pdf" data="{{ .RelPermalink }}" type="application/pdf" width="100%" height="100%"></object>
+              {{ end }}
             </div>
-        </section>
+            <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+            <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+              {{ .Date | time.Format ":date_long" }}
+            </time>
+            <a class="card-cta" href="{{ .RelPermalink }}">Ver y descargar <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          {{ end }}
+        </div>
+        {{ end }}
+      </div>
     </section>
+  </section>
 </main>
 
 {{ partial "footer.html" . }}

@@ -9,9 +9,9 @@
     <link rel="stylesheet" href="{{ "css/style.css" | relURL }}" type="text/css"
     media="all" /> {{ with .OutputFormats.Get "rss" -}} {{ printf `
     <link rel="%s" type="%s" href="%s" title="%s" />
-    ` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }} {{ end -}} {{if
-    eq .Section "mapoteca" }}
-    <script src="{{ "js/mapoteca.js" |relURL }}" defer></script>
+    ` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }} {{ end -}}
+    {{ if or (eq .Section "mapoteca") (eq .Kind "taxonomy") (eq .Kind "term") }}
+    <script src="{{ "js/mapoteca.js" | relURL }}" defer></script>
     {{ end }}
     {{if eq .Section "geoservicios"}}
         <script src="{{ "js/geoservicios.js" |relURL }}" defer></script>
