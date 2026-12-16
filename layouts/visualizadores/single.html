@@ -1,3 +1,12 @@
 {{ partial "header.html" . }}
 
-<main>{{.Content}}</main>
+<div class="app-topbar">
+  <div class="wrapper app-topbar-inner">
+    <h1 class="app-topbar-title">{{ .Params.titulo_largo | default .Title }}</h1>
+  </div>
+</div>
+
+<main>{{ .Content }}</main>
+
+</body>
+</html>

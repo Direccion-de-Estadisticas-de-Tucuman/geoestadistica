@@ -1,4 +1,4 @@
-document.querySelector(".info-btn").addEventListener("click", () => {
+document.querySelector(".info-btn")?.addEventListener("click", () => {
   infoHpprivconv.showModal();
 });
 
@@ -22,7 +22,11 @@ function addDepartamentosLines(map, layerId = "departamentos_2022") {
 }
 
 function mostrarDatos(e) {
-  const datos = document.querySelector("#datos");
+  const props = e.features[0]?.properties;
+  if (!props) return;
+
+  const hint = document.querySelector("#datos .datos-hint");
+  if (hint) hint.hidden = true;
 
   const depto = document.querySelector("#dato-depto");
   const gobiernoLocal = document.querySelector("#dato-gobierno-local");
@@ -32,16 +36,20 @@ function mostrarDatos(e) {
   const hprivconv = document.querySelector("#dato-hprivconv");
   const htotal = document.querySelector("#dato-htotal");
 
-  hpprivconv.textContent = e.features[0].properties.hpprivconv;
+  if (hpprivconv) {
+    const val = props.hpprivconv;
+    hpprivconv.textContent =
+      val !== undefined && val !== null && val !== ""
+        ? `${Number(val).toFixed(2).replace(/\.00$/, "")}%`
+        : "—";
+  }
 
-  hprivconv.textContent = e.features[0].properties.hprivconve;
-
-  htotal.textContent = e.features[0].properties.htotal;
-
-  depto.textContent = e.features[0].properties.nomdepto;
-  gobiernoLocal.textContent = e.features[0].properties.nommuni;
-  frac.textContent = e.features[0].properties.frac;
-  radio.textContent = e.features[0].properties.radio;
+  if (hprivconv) hprivconv.textContent = props.hprivconve ?? "—";
+  if (htotal) htotal.textContent = props.htotal ?? "—";
+  if (depto) depto.textContent = props.nomdepto ?? "—";
+  if (gobiernoLocal) gobiernoLocal.textContent = props.nommuni ?? "—";
+  if (frac) frac.textContent = props.frac ?? "—";
+  if (radio) radio.textContent = props.radio ?? "—";
 }
 
 const beforeMap = new maplibregl.Map({
@@ -293,63 +301,76 @@ var map = new maplibregl.Compare(beforeMap, afterMap, container, {
   // orientation: "vertical",
 });
 
-//filtros
-document.getElementById("filtros").addEventListener("change", (e) => {
-  switch (e.target.id) {
-    case "depto":
-      depto = document.getElementById("depto-selector");
-      operator = "==";
-      e.target.checked ? (data.depto = depto.value) : delete data["depto"];
-      console.log(data);
-      break;
-    case "muni":
-      muni = document.getElementById("muni-selector");
-      operator = "==";
-      e.target.checked ? (data.codm = muni.value) : delete data["codm"];
-      console.log(data);
-      break;
-    case "frac":
-      frac = document.getElementById("frac-selector");
-      operator = "==";
-      e.target.checked ? (data.frac = frac.value) : delete data["frac"];
-      console.log(data);
-      break;
-    case "radio":
-      radio = document.getElementById("radio-selector");
-      operator = "==";
-      e.target.checked ? (data.radio = radio.value) : delete data["radio"];
-      console.log(data);
-      break;
-    case "hpprivconv":
-      operatorHpprivconv = document.getElementById("operator-hpprivconv");
-      hpprivconv = document.getElementById("range-hpprivconv");
-      operator = operatorHpprivconv.value;
+// Filtros (mantiene operador independiente por cada filtro y actualiza en vivo)
+const activeFilters = {};
 
-      e.target.checked
-        ? (data.hpprivconv = Number(hpprivconv.value))
-        : delete data["hpprivconv"];
+const updateMapFilters = () => {
+  const keys = Object.keys(activeFilters);
+  const mapLibreFilter =
+    keys.length > 0
+      ? ["all", ...keys.map((field) => [activeFilters[field].operator, field, activeFilters[field].value])]
+      : null;
 
-      break;
-
-    case "htotal":
-      operatorHtotal = document.getElementById("operator-htotal");
-      htotal = document.getElementById("range-htotal");
-      operator = operatorHtotal.value;
-
-      e.target.checked
-        ? (data.htotal = Number(htotal.value))
-        : delete data["htotal"];
-
-      break;
+  if (afterMap.getLayer("ipmh_censo_2022")) {
+    afterMap.setFilter("ipmh_censo_2022", mapLibreFilter);
   }
-  filterOnValue = Object.keys(data);
+  if (beforeMap.getLayer("ipmh_censo_2010")) {
+    beforeMap.setFilter("ipmh_censo_2010", mapLibreFilter);
+  }
+};
 
-  mapLibreFilterSpread = [
-    "all",
-    ...filterOnValue.map((id) => [operator, id, data[id]]),
-  ];
-  mapLibreFilter = mapLibreFilterSpread;
+const syncFilter = (group) => {
+  switch (group) {
+    case "depto": {
+      const checked = document.getElementById("depto")?.checked;
+      const val = document.getElementById("depto-selector")?.value;
+      if (checked) activeFilters.depto = { operator: "==", value: val };
+      else delete activeFilters.depto;
+      break;
+    }
+    case "muni": {
+      const checked = document.getElementById("muni")?.checked;
+      const val = document.getElementById("muni-selector")?.value;
+      if (checked) activeFilters.codm = { operator: "==", value: val };
+      else delete activeFilters.codm;
+      break;
+    }
+    case "hpprivconv": {
+      const checked = document.getElementById("hpprivconv")?.checked;
+      const op = document.getElementById("operator-hpprivconv")?.value || "==";
+      const val = Number(document.getElementById("range-hpprivconv")?.value);
+      if (checked && !Number.isNaN(val)) {
+        activeFilters.hpprivconv = { operator: op, value: val };
+      } else {
+        delete activeFilters.hpprivconv;
+      }
+      break;
+    }
+    case "htotal": {
+      const checked = document.getElementById("htotal")?.checked;
+      const op = document.getElementById("operator-htotal")?.value || "==";
+      const val = Number(document.getElementById("range-htotal")?.value);
+      if (checked && !Number.isNaN(val)) {
+        activeFilters.htotal = { operator: op, value: val };
+      } else {
+        delete activeFilters.htotal;
+      }
+      break;
+    }
+  }
+  updateMapFilters();
+};
 
-  afterMap.setFilter("ipmh_censo_2022", mapLibreFilter);
-  beforeMap.setFilter("ipmh_censo_2010", mapLibreFilter);
+const handleFilterEvent = (e) => {
+  const id = e.target.id;
+  if (id === "depto" || id === "depto-selector") syncFilter("depto");
+  else if (id === "muni" || id === "muni-selector") syncFilter("muni");
+  else if (id === "hpprivconv" || id === "operator-hpprivconv" || id === "range-hpprivconv") syncFilter("hpprivconv");
+  else if (id === "htotal" || id === "operator-htotal" || id === "range-htotal") syncFilter("htotal");
+};
+
+const filtrosEl = document.getElementById("filtros");
+filtrosEl.addEventListener("change", handleFilterEvent);
+filtrosEl.addEventListener("input", (e) => {
+  if (e.target.type === "number") handleFilterEvent(e);
 });
