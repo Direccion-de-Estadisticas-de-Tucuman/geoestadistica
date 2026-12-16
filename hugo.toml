@@ -11,7 +11,7 @@ title = 'Portal Geoestadístico'
     weight=1
   [[menu.main]]
     name = "Visor"
-    pageref = "visor/"
+    url = "https://www.estadistica.tucuman.gov.ar/visor/"
     weight=4
   [[menu.main]]
     name = "Mapoteca"

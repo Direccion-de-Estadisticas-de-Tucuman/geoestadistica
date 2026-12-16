@@ -17,20 +17,11 @@ El **portal** esta seccionado en 4 páginas principales:
 - Inicio definido en [/layouts/index.html](/layouts/index.html)
 - Mapoteca definido en [/layouts/\_default/mapoteca.html](/layouts/_default/mapoteca.html)
 - Geoservicios definido en [/layouts/\_default/geoservicios.html](/layouts/_default/geoservicios.html)
-- Visor definido en [/layouts/\_default/visor.html](/layouts/_default/visor.html)
+- Visor externo: [https://www.estadistica.tucuman.gov.ar/visor/](https://www.estadistica.tucuman.gov.ar/visor/)
 
 ## Acerca del Visor
 
-El layout que controla el visor esta ubicado en
-
-```
-/layouts/_default/visor.html
-```
-
-Ya está configurado para que tome los archivos desde /static/visor. Importante no poner el html del build en /static/visor, dejar que el layout lo controle.
-
-El visor esta basado en un proyecto npm con openlayers, en la carpeta [/static/visor/](/static/visor/) se encuentra la build del proyecto del visor para que pueda ser levantado (renderizado) por hugo.
-Entonces, para actualizar el visor se deben colocar en esta carpeta las nuevas (versiones) builds del visor.
+El visor se mantiene como un proyecto independiente y no se compila ni se publica desde este repositorio Hugo. El portal enlaza actualmente a [https://www.estadistica.tucuman.gov.ar/visor/](https://www.estadistica.tucuman.gov.ar/visor/). Cuando el visor se integre al portal geoestadístico, actualizar los enlaces al destino [https://www.estadistica.tucuman.gov.ar/geoestadistica/visor](https://www.estadistica.tucuman.gov.ar/geoestadistica/visor).
 
 ## Acerca de la Mapoteca
 
@@ -74,7 +65,7 @@ Geoservicios esta controlado por /layouts/\_default/geoservicios.html
 
 ## Nueva página o sección o item en el menú
 
-Si se desea crear otra página que corresponda al menú (que tenga el mismo nivel que mapoteca, visor y geoservicios), se debe:
+Si se desea crear otra página interna que corresponda al menú (como mapoteca o geoservicios), se debe:
 
 1. Crear el nuevo layout para la página en /layouts/\_default/X.html
 2. Agregar nuevo contenido para esa página
@@ -87,7 +78,7 @@ Si se desea crear otra página que corresponda al menú (que tenga el mismo nive
 
 ```
 ...
-layout= "visor"
+layout= "X"
 ```
 
 4. En hugo.toml agregar en `[menu]`
