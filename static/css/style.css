@@ -1220,28 +1220,389 @@
     }
   }
   /* geoservicios */
-  .geoservicios {
-    background: linear-gradient(
-        rgba(255, 255, 255, 0.5),
-        rgba(255, 255, 255, 0.5)
-      ),
-      url("../images/geoservicios.png");
-    background-position: left;
-    background-size: cover;
-  }
-  .geoservicio {
-    h2 {
-      font-size: var(--font-size-heading-sm);
+  @layer geoservicios {
+    .geoservicios {
+      padding-block: 4rem;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent 0 31px,
+          color-mix(in srgb, var(--clr-extra-light-blue) 12%, transparent) 31px 32px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent 0 31px,
+          color-mix(in srgb, var(--clr-extra-light-blue) 12%, transparent) 31px 32px
+        ),
+        linear-gradient(
+          135deg,
+          color-mix(in srgb, color-mix(in srgb, var(--clr-blue) 45%, black) 88%, transparent),
+          color-mix(in srgb, color-mix(in srgb, var(--clr-blue) 75%, #0c6b80) 76%, transparent)
+        ),
+        url("../images/geoservicios.png");
+      background-position: center;
+      background-size: auto, auto, cover, cover;
+
+      .geoservicios-hero {
+        display: grid;
+        justify-items: start;
+        gap: 0.9rem;
+
+        h1 {
+          color: var(--clr-white);
+          font-weight: 500;
+          letter-spacing: -0.01em;
+        }
+
+        .hero-subtitle {
+          max-width: 64ch;
+          color: var(--clr-light-blue);
+          font-size: var(--font-size-md);
+          text-wrap: pretty;
+        }
+
+        .hero-badges {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.45rem;
+
+          span {
+            padding: 0.2rem 0.65rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            color: var(--clr-white);
+            background-color: color-mix(in srgb, var(--clr-white) 14%, transparent);
+            border: 1px solid color-mix(in srgb, var(--clr-extra-light-blue) 35%, transparent);
+            border-radius: var(--border-radius-1);
+          }
+        }
+      }
     }
-    border-bottom: 1px dashed black;
-  }
-  .link-box {
-    display: flex;
-    justify-content: space-between;
-    border: 1px solid black;
-    padding: 1rem;
-    @media (width<600px) {
-      padding: 0.1rem;
+
+    .geo-guia {
+      background-color: var(--clr-white);
+      border: 1px solid color-mix(in srgb, var(--clr-blue) 22%, transparent);
+      border-left: 4px solid var(--clr-blue);
+      border-radius: var(--border-radius-1);
+      padding: 1rem 1.25rem;
+      box-shadow: 0 2px 8px color-mix(in srgb, var(--clr-blue) 8%, transparent);
+
+      summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        font-weight: 500;
+        color: var(--clr-blue);
+
+        &::-webkit-details-marker {
+          display: none;
+        }
+
+        &::after {
+          content: "▾";
+          font-size: 1rem;
+          transition: transform 0.2s ease;
+        }
+
+        .geo-guia-label {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.55rem;
+        }
+      }
+
+      &[open] summary::after {
+        transform: rotate(180deg);
+      }
+
+      .geo-guia-pasos {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+        margin-top: 1.25rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid color-mix(in srgb, var(--clr-blue) 15%, transparent);
+
+        @media (width < 820px) {
+          grid-template-columns: 1fr;
+        }
+
+        li {
+          display: flex;
+          align-items: flex-start;
+          gap: 0.85rem;
+          padding: 0.85rem;
+          background-color: var(--clr-light-blue);
+          border-radius: var(--border-radius-1);
+
+          .paso-num {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            height: 2rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--clr-white);
+            background-color: var(--clr-blue);
+            border-radius: var(--border-radius-1);
+          }
+
+          h3 {
+            font-size: var(--font-size-regular);
+            margin-bottom: 0.3rem;
+          }
+
+          p {
+            font-size: var(--font-size-sm);
+            color: color-mix(in srgb, var(--clr-black) 78%, white);
+            text-wrap: pretty;
+          }
+        }
+      }
+    }
+
+    .geo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+
+      @media (width < 860px) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .geo-card {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 1.15rem;
+      padding: 1.5rem;
+      background-color: var(--clr-white);
+      border: 1px solid color-mix(in srgb, var(--clr-blue) 20%, transparent);
+      border-top: 4px solid var(--clr-blue);
+      border-radius: var(--border-radius-2);
+      box-shadow: 0 2px 10px color-mix(in srgb, var(--clr-blue) 9%, transparent);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+      &:hover {
+        transform: translateY(-3px);
+        border-color: color-mix(in srgb, var(--clr-blue) 50%, transparent);
+        box-shadow: 0 10px 26px color-mix(in srgb, var(--clr-blue) 16%, transparent);
+      }
+
+      .geo-card-header {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+
+        .geo-card-icon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          width: 3rem;
+          height: 3rem;
+          color: var(--clr-white);
+          background: linear-gradient(
+            135deg,
+            var(--clr-blue),
+            color-mix(in srgb, var(--clr-blue) 65%, #0c6b80)
+          );
+          border-radius: var(--border-radius-1);
+        }
+
+        .geo-card-titles {
+          flex: 1;
+          min-width: 0;
+
+          .geo-card-eyebrow {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: color-mix(in srgb, var(--clr-blue) 75%, #0c6b80);
+            margin-bottom: 0.15rem;
+          }
+
+          h2 {
+            font-size: var(--font-size-heading-sm);
+            color: var(--text-brand);
+          }
+        }
+
+        .geo-card-year {
+          flex-shrink: 0;
+          padding: 0.25rem 0.65rem;
+          font-size: 0.8rem;
+          font-weight: 500;
+          color: var(--clr-blue);
+          background-color: var(--clr-light-blue);
+          border: 1px solid color-mix(in srgb, var(--clr-blue) 22%, transparent);
+          border-radius: var(--border-radius-1);
+        }
+      }
+
+      .geo-card-desc {
+        font-size: var(--font-size-sm);
+        color: color-mix(in srgb, var(--clr-black) 78%, white);
+        text-wrap: pretty;
+      }
+
+      .geo-endpoints {
+        display: grid;
+        gap: 0.85rem;
+      }
+    }
+
+    .link-box {
+      display: grid;
+      gap: 0.45rem;
+      padding: 0.85rem;
+      background-color: color-mix(in srgb, var(--clr-light-blue) 55%, var(--clr-white));
+      border: 1px solid color-mix(in srgb, var(--clr-blue) 18%, transparent);
+      border-radius: var(--border-radius-1);
+
+      .link-box-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+
+        .proto-badge {
+          display: inline-flex;
+          align-items: center;
+          padding: 0.15rem 0.55rem;
+          font-size: 0.72rem;
+          font-weight: 500;
+          letter-spacing: 0.06em;
+          color: var(--clr-white);
+          border-radius: var(--border-radius-1);
+
+          &[data-protocol="wms"] {
+            background-color: var(--clr-blue);
+          }
+
+          &[data-protocol="wfs"] {
+            background-color: #0c6b80;
+          }
+        }
+
+        .capabilities-link {
+          font-size: 0.78rem;
+          font-weight: 500;
+          color: var(--clr-blue);
+
+          &:hover,
+          &:focus-visible {
+            text-decoration: underline;
+          }
+        }
+      }
+
+      .endpoint-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.45rem 0.5rem 0.45rem 0.75rem;
+        background-color: color-mix(in srgb, var(--clr-blue) 22%, #0c1926);
+        border-radius: var(--border-radius-1);
+
+        @media (width < 520px) {
+          grid-template-columns: 1fr;
+        }
+
+        .link-input {
+          overflow-x: auto;
+          white-space: nowrap;
+          font-size: 0.82rem;
+          color: var(--clr-extra-light-blue);
+          scrollbar-width: thin;
+
+          &:hover,
+          &:focus-visible {
+            color: var(--clr-white);
+            text-decoration: underline;
+          }
+        }
+
+        .copy-btn {
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.4rem;
+          padding: 0.42rem 0.75rem;
+          font-size: 0.8rem;
+          font-weight: 500;
+          color: var(--clr-white);
+          background-color: var(--clr-blue);
+          border: 1px solid color-mix(in srgb, var(--clr-extra-light-blue) 25%, transparent);
+          border-radius: var(--border-radius-1);
+          transition: background-color 0.2s ease, transform 0.15s ease;
+
+          .icon-check {
+            display: none;
+          }
+
+          &:hover,
+          &:focus-visible {
+            background-color: color-mix(in srgb, var(--clr-blue) 80%, var(--clr-extra-light-blue));
+          }
+
+          &:active {
+            transform: scale(0.97);
+          }
+
+          &.is-copied {
+            background-color: #0e7a5f;
+            border-color: #0e7a5f;
+
+            .icon-copy {
+              display: none;
+            }
+
+            .icon-check {
+              display: inline-block;
+            }
+          }
+        }
+      }
+    }
+
+    .geo-toast {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 50;
+      max-width: min(90vw, 360px);
+      padding: 0.8rem 1.1rem;
+      font-size: var(--font-size-sm);
+      font-weight: 500;
+      color: var(--clr-white);
+      background-color: color-mix(in srgb, var(--clr-blue) 45%, #091520);
+      border-left: 4px solid var(--clr-extra-light-blue);
+      border-radius: var(--border-radius-1);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+
+      &.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+
+        @starting-style {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+      }
     }
   }
 }
