@@ -515,10 +515,28 @@
       display: flex;
       width: 100%;
       flex-wrap: wrap;
+      align-items: center;
       background-color: white;
       li {
         margin: 1rem;
         display: inline-block;
+      }
+      li.tags-ver-todas {
+        margin-left: auto;
+      }
+    }
+    .tags-btn {
+      color: var(--clr-white);
+      background-color: var(--clr-blue);
+      border-radius: var(--border-radius-2);
+      padding: 0.4rem 0.9rem;
+      font-size: var(--font-size-sm);
+      display: inline-block;
+      transition: background-color 0.3s ease;
+      &:hover,
+      &:focus-visible {
+        color: var(--clr-white);
+        background-color: #00447a;
       }
     }
     main:has(.mapoteca-main) {
