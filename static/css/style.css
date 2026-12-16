@@ -429,6 +429,131 @@
         }
       }
     }
+
+    .ultimos-mapas {
+      .ultimos-mapas-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid color-mix(in srgb, var(--clr-blue) 20%, transparent);
+
+        .section-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          font-size: var(--font-size-sm);
+          font-weight: 500;
+          color: var(--clr-blue);
+
+          span {
+            transition: transform 0.2s ease;
+          }
+
+          &:hover,
+          &:focus-visible {
+            color: color-mix(in srgb, var(--clr-blue) 75%, black);
+
+            span {
+              transform: translateX(4px);
+            }
+          }
+        }
+      }
+
+      .ultimos-mapas-grid {
+        gap: 1.5rem;
+
+        @media (width < 900px) {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @media (width < 600px) {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .mapa-card {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 4;
+        gap: 0.75rem;
+        padding: 1.25rem;
+        background-color: var(--clr-white);
+        border: 1px solid color-mix(in srgb, var(--clr-blue) 18%, transparent);
+        border-radius: var(--border-radius-1);
+        box-shadow: 0 1px 3px color-mix(in srgb, var(--clr-blue) 10%, transparent);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+        .mapa-preview {
+          display: block;
+          height: 28dvh;
+          min-height: 220px;
+          background-color: var(--clr-light-blue);
+          border: 1px solid color-mix(in srgb, var(--clr-blue) 12%, transparent);
+          border-radius: var(--border-radius-1);
+          overflow: hidden;
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+          }
+        }
+
+        h3 {
+          font-size: var(--font-size-regular);
+          line-height: 1.35;
+
+          a {
+            color: var(--text-brand);
+
+            &:hover,
+            &:focus-visible {
+              text-decoration: underline;
+            }
+          }
+        }
+
+        time {
+          font-size: var(--font-size-sm);
+          color: color-mix(in srgb, var(--clr-black) 65%, white);
+        }
+
+        .card-cta {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          align-self: end;
+          padding-top: 0.25rem;
+          font-size: var(--font-size-sm);
+          font-weight: 500;
+          color: var(--clr-blue);
+
+          span {
+            transition: transform 0.2s ease;
+          }
+
+          &:hover,
+          &:focus-visible {
+            color: color-mix(in srgb, var(--clr-blue) 75%, black);
+
+            span {
+              transform: translateX(4px);
+            }
+          }
+        }
+
+        &:hover {
+          border-color: color-mix(in srgb, var(--clr-blue) 45%, transparent);
+          box-shadow: 0 6px 18px color-mix(in srgb, var(--clr-blue) 14%, transparent);
+        }
+      }
+    }
   }
   .inicio {
     min-height: 100dvh;
