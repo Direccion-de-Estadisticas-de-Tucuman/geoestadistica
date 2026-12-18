@@ -13,22 +13,22 @@ Guía visual y de estilos CSS para mantener coherencia en todo el sitio. Complem
 
 ## 2. Paleta de colores
 
-Definida en `:root` dentro de `static/css/style.css`:
+Definida en `:root` dentro de `static/css/style.css` (gama fría/institucional ampliada por eje temático, sin rojo ni amarillo):
 
 | Token | Valor | Uso |
 | --- | --- | --- |
-| `--clr-blue` | `#005ca2` | Color institucional principal (encabezados, botones, acentos, navegación) |
-| `--clr-light-blue` | `#e8f4fa` | Fondo general del sitio, chips, recuadros de iconos |
-| `--clr-extra-light-blue` | `#cdedf7` | Acentos claros sobre fondos oscuros y retículas sutiles |
-| `--clr-white` | `#ffffff` | Superficie de tarjetas, paneles y texto sobre fondos oscuros |
-| `--clr-black` | `black` | Texto principal (y base para oscurecer `--clr-blue` vía `color-mix`) |
+| `--clr-blue` / `--clr-light-blue` | `#005ca2` / `#e8f4fa` | Marca principal del portal y eje **Mapoteca** |
+| `--clr-teal` / `--clr-teal-soft` | `#0d7c7b` / `#e6f5f4` | Eje **Geoservicios OGC** (y protocolo WFS) |
+| `--clr-indigo` / `--clr-indigo-soft` | `#3b4fa8` / `#eef0fb` | Eje **Visor Interactivo** |
+| `--clr-emerald` / `--clr-emerald-soft` | `#1b7a58` / `#e8f5ef` | Eje **Aplicaciones / Visualizadores** (y estado Copiado) |
+| `--clr-extra-light-blue` | `#cdedf7` | Acentos luminosos sobre fondos oscuros y retículas |
+| `--clr-slate-900` / `--clr-slate-600` | `#0f1f30` / `#4a6075` | Tinta principal y texto secundario (en lugar de negro puro) |
+| `--clr-white` / `--clr-surface` | `#ffffff` / `#f2f6fa` | Superficies de tarjetas, paneles y lienzo general |
 
 ### Reglas de color
-- **NO usar `--clr-yellow` (`#fec800`)** en la interfaz, aunque siga definido como token en `:root`.
-- Derivar sombras, bordes suaves y tonos oscuros (hero, footer, hover de botones) usando `color-mix(in srgb, var(--clr-blue) ..., ...)`.
-- **Excepciones técnicas justificadas:**
-  - En Geoservicios: `#0c6b80` para diferenciar el badge `WFS` de `WMS`, y `#0e7a5f` para el estado temporal `Copiado`.
-  - En Aplicaciones temáticas (ej. IPMH): respetar la rampa cartográfica del indicador (`#f1eef6`, `#d7b5d8`, `#df65b0`, `#dd1c77`, `#980043`) en mapa, leyenda y acento de filtros activos.
+- **NO usar `--clr-yellow` (`#fec800`) ni tonos rojos** en la interfaz.
+- Derivar sombras, bordes suaves y tonos oscuros usando `color-mix(in srgb, ...)`.
+- **Excepciones cartográficas:** en aplicaciones temáticas (ej. IPMH), respetar la rampa propia del indicador (`#f1eef6`, `#d7b5d8`, `#df65b0`, `#dd1c77`, `#980043`) dentro del mapa, su leyenda y sus filtros activos.
 
 ## 3. Tipografía
 

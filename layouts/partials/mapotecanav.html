@@ -1,20 +1,75 @@
-<aside class="mapoteca-nav" aria-label="Navegación de Mapoteca">
-  <details class="mapoteca-nav-panel" open>
-    <summary class="mapoteca-nav-title">Categorías</summary>
-    <ul role="list">
-      {{ $currentPage := . }}
-      {{ $mapoteca := .Site.GetPage "section" "mapoteca" }}
+{{ $currentPage := . }}
+{{ $mapoteca := .Site.GetPage "section" "mapoteca" }}
+{{ $tagsPage := .Site.GetPage "/tags" }}
 
+<aside class="mapoteca-nav" aria-label="Navegación de Mapoteca">
+  <div class="mapoteca-nav-header">
+    <div class="mapoteca-nav-heading">
+      <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M8.235 1.559a.5.5 0 0 0-.47 0l-7.5 4a.5.5 0 0 0 0 .882L3.188 8 .264 9.559a.5.5 0 0 0 0 .882l7.5 4a.5.5 0 0 0 .47 0l7.5-4a.5.5 0 0 0 0-.882L12.813 8l2.922-1.559a.5.5 0 0 0 0-.882zm3.515 7.008L14.438 10 8 13.433 1.562 10 4.25 8.567l3.515 1.874a.5.5 0 0 0 .47 0zM8 9.433 1.562 6 8 2.567 14.438 6z"/>
+      </svg>
+      <span>Explorador</span>
+    </div>
+    <button
+      type="button"
+      class="nav-collapse-btn"
+      aria-expanded="true"
+      aria-controls="mapoteca-nav-body"
+      title="Contraer menú lateral"
+      aria-label="Contraer o expandir menú lateral"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+        <path fill-rule="evenodd" d="M8.354 1.646a.5.5 0 0 1 0 .708L2.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/>
+        <path fill-rule="evenodd" d="M12.354 1.646a.5.5 0 0 1 0 .708L6.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="mapoteca-nav-rail-label" aria-hidden="true">Mapoteca</div>
+
+  <div id="mapoteca-nav-body" class="mapoteca-nav-body">
+    <nav class="nav-quick-links" aria-label="Accesos rápidos de Mapoteca">
+      {{ with $mapoteca }}
+      <a href="{{ .RelPermalink }}" class="{{ if eq .RelPermalink $currentPage.RelPermalink }}selected{{ end }}">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5z"/>
+        </svg>
+        <span>Portada de Mapoteca</span>
+      </a>
+      {{ end }}
+      {{ with $tagsPage }}
+      <a href="{{ .RelPermalink }}" class="{{ if or (eq .RelPermalink $currentPage.RelPermalink) (eq $currentPage.Kind "term") }}selected{{ end }}">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M6 4.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m-1 0a.5.5 0 1 0-1 0 .5.5 0 0 0 1 0"/>
+          <path d="M2 1h4.586a1 1 0 0 1 .707.293l7 7a1 1 0 0 1 0 1.414l-4.586 4.586a1 1 0 0 1-1.414 0l-7-7A1 1 0 0 1 1 6.586V2a1 1 0 0 1 1-1m0 5.586 7 7L13.586 9l-7-7H2z"/>
+        </svg>
+        <span>Todas las etiquetas</span>
+        <span class="nav-badge">{{ len $.Site.Taxonomies.tags }}</span>
+      </a>
+      {{ end }}
+    </nav>
+
+    <div class="nav-section-caption">Catálogo por censo</div>
+
+    <ul role="list" class="nav-tree">
       {{ range $mapoteca.Sections }}
-      <li class="{{ if or (eq .RelPermalink $currentPage.RelPermalink) (in $currentPage.RelPermalink .RelPermalink) }}active{{ end }}{{ if and (not .Sections) (eq .RelPermalink $currentPage.RelPermalink) }} selected{{ end }}">
+      {{ $isBranchOpen := in $currentPage.RelPermalink .RelPermalink }}
+      {{ $mapCount := len .RegularPagesRecursive }}
+      <li class="nav-group {{ if or (eq .RelPermalink $currentPage.RelPermalink) $isBranchOpen }}active{{ end }}{{ if and (not .Sections) (eq .RelPermalink $currentPage.RelPermalink) }} selected{{ end }}">
         {{ if .Sections }}
-          <span class="nav-label">{{ .Title }}</span>
-          <ul role="list" class="{{ if in $currentPage.RelPermalink .RelPermalink }}shown{{ end }}">
+          <span class="nav-label" role="button" tabindex="0" aria-expanded="{{ if $isBranchOpen }}true{{ else }}false{{ end }}">
+            <span class="nav-label-text">{{ .Title }}</span>
+            {{ if gt $mapCount 0 }}<span class="nav-badge">{{ $mapCount }}</span>{{ end }}
+          </span>
+          <ul role="list" class="{{ if $isBranchOpen }}shown{{ end }}">
             {{ range .Sections }}
-            <li class="{{ if and (not .Sections) (in $currentPage.RelPermalink .RelPermalink) }}selected{{ end }}">
+            {{ $isSubOpen := in $currentPage.RelPermalink .RelPermalink }}
+            <li class="{{ if and (not .Sections) $isSubOpen }}selected{{ end }}">
               {{ if .Sections }}
-                <span class="nav-label">{{ .Title }}</span>
-                <ul role="list" class="{{ if in $currentPage.RelPermalink .RelPermalink }}shown{{ end }}">
+                <span class="nav-label" role="button" tabindex="0" aria-expanded="{{ if $isSubOpen }}true{{ else }}false{{ end }}">
+                  <span class="nav-label-text">{{ .Title }}</span>
+                </span>
+                <ul role="list" class="{{ if $isSubOpen }}shown{{ end }}">
                   {{ range .Sections }}
                   <li class="{{ if in $currentPage.RelPermalink .RelPermalink }}selected{{ end }}">
                     <a href="{{ .RelPermalink }}">{{ .Title }}</a>
@@ -28,10 +83,13 @@
             {{ end }}
           </ul>
         {{ else }}
-          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <a href="{{ .RelPermalink }}" class="nav-group-link">
+            <span>{{ .Title }}</span>
+            {{ if gt $mapCount 0 }}<span class="nav-badge">{{ $mapCount }}</span>{{ end }}
+          </a>
         {{ end }}
       </li>
       {{ end }}
     </ul>
-  </details>
+  </div>
 </aside>

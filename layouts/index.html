@@ -1,14 +1,35 @@
 {{ partial "header.html" . }}
 <main class="inicio">
   <section class="section pagina-inicio">
-    <div class="wrapper">
+    <div class="wrapper hero-inicio-inner">
       <h1 class="section-title text-center">{{.Title}}</h1>
+      <ul role="list" class="hero-metrics" aria-label="Resumen del portal">
+        {{ with .Site.GetPage "section" "mapoteca" }}
+        <li data-accent="blue">
+          <span class="metric-dot" aria-hidden="true"></span>
+          <strong>{{ len .RegularPagesRecursive }}</strong> mapas temáticos
+        </li>
+        {{ end }}
+        {{ with .Site.GetPage "section" "geoservicios" }}
+        <li data-accent="teal">
+          <span class="metric-dot" aria-hidden="true"></span>
+          <strong>{{ len .Params.servicios }}</strong> conjuntos OGC (WMS/WFS)
+        </li>
+        {{ end }}
+        {{ with .Site.GetPage "section" "visualizadores" }}
+        {{ $appsCount := len .RegularPagesRecursive }}
+        <li data-accent="emerald">
+          <span class="metric-dot" aria-hidden="true"></span>
+          <strong>{{ $appsCount }}</strong> {{ if eq $appsCount 1 }}aplicación interactiva{{ else }}aplicaciones interactivas{{ end }}
+        </li>
+        {{ end }}
+      </ul>
     </div>
   </section>
   <section class="section">
     <div class="wrapper">
       <div class="equal-columns-4">
-        <a href="./mapoteca">
+        <a href="./mapoteca" data-accent="blue">
           <span class="card-icon" aria-hidden="true">
             <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="currentColor">
               <path d="M0 0h24v24H0z" fill="none" />
@@ -24,7 +45,7 @@
           </p>
           <span class="card-cta">Explorar <span aria-hidden="true">&rarr;</span></span>
         </a>
-        <a href="./geoservicios">
+        <a href="./geoservicios" data-accent="teal">
           <span class="card-icon" aria-hidden="true">
             <svg xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 24 24" height="24px" viewBox="0 0 24 24"
               width="24px" fill="currentColor">
@@ -45,7 +66,7 @@
           </p>
           <span class="card-cta">Explorar <span aria-hidden="true">&rarr;</span></span>
         </a>
-        <a href="https://www.estadistica.tucuman.gov.ar/visor/">
+        <a href="https://www.estadistica.tucuman.gov.ar/visor/" data-accent="indigo">
           <span class="card-icon" aria-hidden="true">
             <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="currentColor">
               <path d="M0 0h24v24H0z" fill="none" />
@@ -60,7 +81,7 @@
           </p>
           <span class="card-cta">Abrir <span aria-hidden="true">&rarr;</span></span>
         </a>
-        <a href="./visualizadores">
+        <a href="./visualizadores" data-accent="emerald">
           <span class="card-icon" aria-hidden="true">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
               class="bi bi-bar-chart-line-fill" viewBox="0 0 16 16">
@@ -94,9 +115,12 @@
             {{ end }}
           </div>
           <h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
-          <time datetime="{{ .Date.Format " 2006-01-02T15:04:05Z07:00" }}">
-            {{ .Date | time.Format ":date_long" }}
-          </time>
+          <div class="mapa-card-meta">
+            {{ with .Parent }}<span class="mapa-cat">{{ .Title }}</span>{{ end }}
+            <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+              {{ .Date | time.Format ":date_long" }}
+            </time>
+          </div>
           <a class="card-cta" href="{{ .RelPermalink }}">Ver mapa <span aria-hidden="true">&rarr;</span></a>
         </article>
         {{ end }}
